@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kol_robotu">
+<xacro:include filename="my_materials.xacro"/>
+
+    <link name="world" />
+
+    <joint name="base_joint" type="fixed">
+        <parent link="world" />
+        <child link="base_link" />
+        <origin xyz="0 0 0 " rpy="0 0 0" />
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size=" 1 1 0.1" />
+            </geometry>
+            <origin xyz="0 0 0.05 " rpy="0 0 0" />
+            <material name="white"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <box size=" 1 1 0.1" />
+            </geometry>
+            <origin xyz="0 0 0.05 " rpy="0 0 0" />
+        </collision>
+
+        <inertial>
+            <mass value=" 1" />
+            <origin xyz=" 0 0 0.05" rpy=" 0 0 0" />
+            <inertia ixx=" 0.084" ixy=" 0" ixz=" 0" iyy=" 0.084" iyz=" 0" izz=" 0.167" />
+        </inertial>
+    </link>
+
+    <joint name="slider_joint" type="prismatic">
+        <parent link="base_link" />
+        <child link="slider_link" />
+        <origin xyz="0 0 0.1 " rpy="0 0 0" />
+        <axis xyz=" 1 0 0" />
+        <limit lower="-0.4" upper=" 0.4" velocity=" 100" effort=" 100" />
+    </joint>
+
+    <link name="slider_link">
+        <visual>
+            <geometry>
+                <box size="0.2 0.2 0.1"/>
+            </geometry>
+            <origin xyz="0 0 0.05"/>
+            <material name="blue"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <box size="0.2 0.2 0.1"/>
+            </geometry>
+            <origin xyz="0 0 0.05"/>
+        </collision>
+
+        <inertial>
+            <mass value="0.5"/>
+            <origin xyz="0 0 0.05"/>
+            <inertia ixx=" 0.084" ixy=" 0" ixz=" 0" iyy=" 0.084" iyz=" 0" izz=" 0.167" />
+        </inertial>
+    </link>
+
+    <joint name ="arm_joint" type="revolute">
+        <parent link="slider_link"/>
+        <child link="arm_link"/>
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+        <axis xyz=" 0 -1 0" />
+        <limit lower=" 0" upper=" ${pi/ 2}" velocity=" 100" effort=" 100" />
+    </joint>
+
+    <link name ="arm_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="1"/>
+            </geometry>
+            <origin xyz="0.5 0 0" rpy="0 ${pi/2} 0"/>
+            <material name="green"/>
+        </visual>
+
+        <collision>
+             <geometry>
+                <cylinder radius="0.05" length="1"/>
+            </geometry>
+            <origin xyz="0.5 0 0" rpy="0 ${pi/2} 0"/>
+        </collision>
+
+        <inertial>
+            <mass value="0.5"/>
+            <origin xyz="0.5 0 0" rpy="0 ${pi/2} 0"/>
+            <inertia ixx=" 0.042" ixy=" 0" ixz=" 0" iyy=" 0.042" iyz=" 0" izz=" 0.001" />
+        </inertial>
+    </link>
+
+<xacro:include filename="my_camera.xacro"/>
+
+</robot>

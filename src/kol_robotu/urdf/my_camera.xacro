@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <joint name="cam_joint" type="fixed">
+        <parent link="arm_link" />
+        <child link="cam_link" />
+        <origin xyz="1 0 0" rpy="0 0 0" />
+    </joint>
+
+    <link name="cam_link">
+        <visual>
+            <geometry>
+                <box size="0.08 0.15 0.08" />
+            </geometry>
+            <origin xyz="0.04 0 0" rpy="0 0 0" />
+            <material name="red" />
+        </visual>
+
+        <visual>
+            <geometry>
+                <cylinder radius="0.03" length="0.05" />
+            </geometry>
+            <origin xyz="0.105 0 0" rpy="0 ${pi/2} 0" />
+            <material name="black" />
+        </visual>
+
+        <collision>
+            <geometry>
+                <box size="0.13 0.15 0.08" />
+            </geometry>
+            <origin xyz="0.065 0 0" rpy="0 0 0" />
+        </collision>
+
+        <inertial>
+            <mass value="0.1" />
+            <origin xyz="0.065 0 0" rpy="0 0 0" />
+            <inertia ixx=" 0.001" ixy=" 0" ixz=" 0" iyy=" 0.001" iyz=" 0" izz=" 0.001" />
+        </inertial>
+    </link>
+</robot>
